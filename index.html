@@ -84,16 +84,6 @@
         <button class="carchic-carousel-dot" aria-label="Slide 3"></button>
       </div>
     </div>
-
-    <!-- Banner de próxima subasta — dentro del hero para mostrarse solo en inicio -->
-    <picture class="carchic-auction-banner">
-      <source media="(max-width: 768px)" srcset="img/banner-subasta2-mobile.webp" width="1080" height="1350">
-      <img src="img/banner-subasta2-desktop.webp" width="2400" height="750" loading="lazy" alt="Segunda subasta online de vehículos peculiares: del 13 al 26 de noviembre">
-    </picture>
-    <div class="carchic-auction-banner-text">
-      <p class="carchic-auction-banner-lead">Muy pronto, más información. <span><a href="index.html#!/account">Regístrate</a> para estar preparado</span></p>
-      <p class="carchic-auction-banner-note">La lista oficial se publicará por orden de lote</p>
-    </div>
   </section>
 
   <!-- Hero de login — visible solo en #!/login, controlado por JS -->
@@ -150,10 +140,212 @@
     </ol>
   </section>
 
-    <!-- Contenedor principal de BidJS (obligatorio) -->
+  <!-- Contenedor principal de BidJS (obligatorio) -->
   <div class="container bidlogix-app">
     <div id="bidjs" class="bidjs-app"></div>
   </div>
+
+  <!-- Cómo pujar — informativa, solo visible en inicio (controlado por JS) -->
+  <section class="container carchic-how-to">
+    <div class="carchic-how-to__header">
+      <h2 class="carchic-how-to__title">¿Cómo pujar en Carchic?</h2>
+      <p class="carchic-how-to__subtitle">Hay tres formas de participar. Pruébalas en este lote de ejemplo: es una demostración y no se realiza ninguna puja real.</p>
+    </div>
+
+    <div class="carchic-how-to__layout">
+      <!-- Pasos: al pulsar uno se resalta su botón en la demo -->
+      <ol class="carchic-how-to__steps carchic-animate">
+        <li>
+          <button type="button" class="carchic-how-to-step is-active" data-mode="bid">
+            <span class="carchic-how-to-step__number">1</span>
+            <span class="carchic-how-to-step__body">
+              <span class="carchic-label-caps">Puja directa</span>
+              <span class="carchic-how-to-step__title">Bid</span>
+              <span class="carchic-how-to-step__text">Pulsa el botón azul «Bid» y pujas el siguiente importe: la puja actual más el incremento. Antes de confirmar verás las comisiones del lote.</span>
+              <span class="carchic-how-to-step__tip">Marca «Skip Confirmation» si no quieres confirmar cada puja en ese lote.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="carchic-how-to-step" data-mode="autobid">
+            <span class="carchic-how-to-step__number">2</span>
+            <span class="carchic-how-to-step__body">
+              <span class="carchic-label-caps">Puja automática</span>
+              <span class="carchic-how-to-step__title">Place Autobid</span>
+              <span class="carchic-how-to-step__text">Indica el importe máximo que estás dispuesto a pagar. Si alguien te supera, el sistema puja por ti, de incremento en incremento, hasta ese límite.</span>
+              <span class="carchic-how-to-step__tip">Ideal si no puedes estar pendiente del cierre.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="carchic-how-to-step" data-mode="offer">
+            <span class="carchic-how-to-step__number">3</span>
+            <span class="carchic-how-to-step__body">
+              <span class="carchic-label-caps">Oferta directa</span>
+              <span class="carchic-how-to-step__title">Make Offer</span>
+              <span class="carchic-how-to-step__text">¿Quieres retirar el lote de la subasta? Envía una oferta superior a la puja actual. Carchic la valorará junto con el propietario y te dará una respuesta.</span>
+              <span class="carchic-how-to-step__tip">Hasta 3 ofertas por lote, cada una mayor que la anterior. Verás su estado en tu cuenta.</span>
+            </span>
+          </button>
+        </li>
+      </ol>
+
+      <!-- Réplica estática del lote de BidJS. No interactúa con BidJS. -->
+      <div class="carchic-demo carchic-animate carchic-animate--d1" aria-label="Demostración interactiva de puja">
+        <div class="carchic-demo__lot">
+          <img class="carchic-demo__image" src="img/hero2.webp" alt="Vehículo de ejemplo" loading="lazy">
+          <div class="carchic-demo__body">
+            <p class="carchic-demo__auction">Subasta de ejemplo</p>
+            <p class="carchic-demo__title"><span>Lot 1:</span> Mercedes-Benz clásico</p>
+            <p class="carchic-demo__fees"><strong>Buyers Premium:</strong> 6%<br><strong>Tax Rate on Hammer Price:</strong> 21%</p>
+            <div class="carchic-demo__status">
+              <span class="carchic-demo__ends">Ends in 2d 04h</span>
+              <span class="carchic-demo__badges" data-demo="badges"></span>
+            </div>
+            <div class="carchic-demo__price-row">
+              <span class="carchic-demo__bids" data-demo="bids"></span>
+              <span class="carchic-demo__price" data-demo="price"></span>
+            </div>
+            <p class="carchic-demo__increment">increment 200 €</p>
+            <div class="carchic-demo__actions">
+              <button type="button" class="carchic-demo__link" data-open="offer">Make Offer</button>
+              <button type="button" class="carchic-demo__link" data-open="autobid">Place Autobid</button>
+              <button type="button" class="carchic-demo__bid" data-open="bid" data-demo="bid-label"></button>
+            </div>
+          </div>
+          <ul class="carchic-demo__log" data-demo="log" aria-live="polite"></ul>
+          <button type="button" class="carchic-demo__reset" data-demo="reset">Reiniciar demo</button>
+        </div>
+
+        <!-- Modales simulados (dentro de la demo, no son los de BidJS) -->
+        <div class="carchic-demo__overlay" data-demo="overlay" hidden>
+          <div class="carchic-demo__modal" data-panel="bid" hidden>
+            <p class="carchic-demo__modal-title">Place Bid</p>
+            <p class="carchic-demo__modal-lot">Mercedes-Benz clásico</p>
+            <p>Please confirm your bid of <strong data-demo="confirm-amount"></strong> on Lot 1</p>
+            <label class="carchic-demo__check"><input type="checkbox"> Skip Confirmation for this Lot</label>
+            <div class="carchic-demo__fees-box">
+              <strong>Additional fees apply</strong>
+              <ul><li>Tax Rate on Hammer Price: <strong>21%</strong></li><li>Buyers Premium: <strong>6%</strong></li></ul>
+            </div>
+            <div class="carchic-demo__modal-actions">
+              <button type="button" class="carchic-demo__cancel" data-close>Cancel</button>
+              <button type="button" class="carchic-demo__bid" data-confirm="bid">Confirm Bid</button>
+            </div>
+          </div>
+
+          <form class="carchic-demo__modal" data-panel="autobid" hidden>
+            <p class="carchic-demo__modal-title">Place Autobid</p>
+            <p class="carchic-demo__modal-lot">Mercedes-Benz clásico</p>
+            <div class="carchic-demo__input"><input type="text" inputmode="numeric" placeholder="Enter Maxbid" aria-label="Puja máxima"><span>EUR</span></div>
+            <p class="carchic-demo__error" data-error hidden></p>
+            <div class="carchic-demo__fees-box">
+              <strong>Additional fees apply</strong>
+              <ul><li>Tax Rate on Hammer Price: <strong>21%</strong></li><li>Buyers Premium: <strong>6%</strong></li></ul>
+            </div>
+            <div class="carchic-demo__modal-actions">
+              <button type="button" class="carchic-demo__cancel" data-close>Cancel</button>
+              <button type="submit" class="carchic-demo__bid">Place Autobid</button>
+            </div>
+          </form>
+
+          <form class="carchic-demo__modal" data-panel="offer" hidden>
+            <p class="carchic-demo__modal-title">Make Offer</p>
+            <p class="carchic-demo__modal-lot">Mercedes-Benz clásico</p>
+            <p>You can make up to 3 offers per item. Offers need to be higher than the current highest bid and higher than any previous offer you may have made.</p>
+            <div class="carchic-demo__input"><input type="text" inputmode="numeric" placeholder="Offer amount" aria-label="Importe de la oferta"><span>EUR</span></div>
+            <p class="carchic-demo__error" data-error hidden></p>
+            <div class="carchic-demo__modal-actions">
+              <button type="button" class="carchic-demo__cancel" data-close>Cancel</button>
+              <button type="submit" class="carchic-demo__bid">Send</button>
+            </div>
+          </form>
+
+          <div class="carchic-demo__modal carchic-demo__modal--success" data-panel="success" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="currentColor"/><path d="M14 25l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p data-demo="success-text"></p>
+            <button type="button" class="carchic-demo__cancel" data-close>Okay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carchic-how-to__cta">
+      <a href="#!/register" class="btn btn-primary btn-lg"><span class="carchic-how-to__cta-link">Crear cuenta</span> y empezar a pujar</a>
+    </div>
+    <hr class="carchic-divider">
+  </section>
+
+  <!-- Subasta pasada — solo visible en inicio (controlado por JS) -->
+  <section class="carchic-past-auction">
+    <div class="carchic-past-auction__header">
+      <p class="carchic-label-caps">Subasta finalizada</p>
+      <h2 class="carchic-past-auction__title">Segunda subasta online de vehículos peculiares</h2>
+      <p class="carchic-past-auction__subtitle">Se celebró del 13 al 26 de noviembre. Consulta todos los lotes en <a href="index.html#!/auctionsArchived">Subastas pasadas</a>.</p>
+    </div>
+    <picture class="carchic-auction-banner">
+      <source media="(max-width: 768px)" srcset="img/banner-subasta2-mobile.webp" width="1080" height="1350">
+      <img src="img/banner-subasta2-desktop.webp" width="2400" height="750" loading="lazy" alt="Segunda subasta online de vehículos peculiares, celebrada del 13 al 26 de noviembre">
+    </picture>
+  </section>
+
+
+  <!-- Preguntas frecuentes — solo visible en inicio (controlado por JS) -->
+  <section class="container carchic-faq">
+    <div class="carchic-faq__header">
+      <p class="carchic-label-caps">Resolvemos tus dudas</p>
+      <h2 class="carchic-faq__title">Preguntas frecuentes</h2>
+    </div>
+    <div class="carchic-faq__list">
+      <details class="carchic-faq__item">
+        <summary>¿Cómo puedo pujar?</summary>
+        <div class="carchic-faq__answer">
+          <p>Con tu cuenta registrada tienes tres opciones en cada lote:</p>
+          <ul>
+            <li><strong>Bid:</strong> pujas al instante el siguiente importe (puja actual + incremento).</li>
+            <li><strong>Place Autobid:</strong> fijas un importe máximo y el sistema puja por ti, de incremento en incremento, hasta ese límite.</li>
+            <li><strong>Make Offer:</strong> envías una oferta para retirar el lote de la subasta. Carchic la valorará junto con el propietario y te dará una respuesta.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="carchic-faq__item">
+        <summary>¿Qué es el precio de reserva?</summary>
+        <div class="carchic-faq__answer">
+          <p>Es el precio mínimo por el que se vendería el lote. Mientras la puja más alta no lo alcance, verás la etiqueta «Below Reserve» en el lote.</p>
+        </div>
+      </details>
+      <details class="carchic-faq__item">
+        <summary>¿Qué comisión se aplica?</summary>
+        <div class="carchic-faq__answer">
+          <p>Al precio de remate se le suma una comisión del comprador (Buyer's Premium) del 6&nbsp;% más el IVA de esa comisión, con un <strong>mínimo de 300&nbsp;€</strong> y un <strong>máximo de 7.000&nbsp;€</strong>. Tienes todos los detalles en los <a href="terms.html">términos y condiciones</a>.</p>
+        </div>
+      </details>
+      <details class="carchic-faq__item">
+        <summary>He ganado un lote, ¿qué pasa ahora?</summary>
+        <div class="carchic-faq__answer">
+          <p>Una vez terminada la subasta, el equipo de Carchic se pondrá en contacto contigo por correo electrónico para gestionar la venta.</p>
+        </div>
+      </details>
+      <details class="carchic-faq__item">
+        <summary>¿Y si necesito transporte para el vehículo?</summary>
+        <div class="carchic-faq__answer">
+          <p>En Carchic podemos solicitar presupuesto a diferentes empresas de transporte de vehículos para que elijas la opción que mejor te encaje.</p>
+        </div>
+      </details>
+      <details class="carchic-faq__item">
+        <summary>¿Qué pasa con el papeleo?</summary>
+        <div class="carchic-faq__answer">
+          <p>Podemos facilitarte el contacto de Gestoría Lirola para tramitar la transmisión de titularidad.</p>
+        </div>
+      </details>
+      <details class="carchic-faq__item">
+        <summary>¿Quién paga el cambio de nombre?</summary>
+        <div class="carchic-faq__answer">
+          <p>Se acuerda en cada caso con el vendedor, pero por regla general es un gasto que corre a cargo del comprador.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 
   <footer class="carchic-footer">
     <div class="carchic-footer-inner">
